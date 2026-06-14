@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IATE</title>
+    <link rel="stylesheet" href="APP/css/style.css">
+    <!--bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!--Leaflet ( the library for the maps)-->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!--Toastify-->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body onload="getAccidentes()" id="body">
+    <!--Portada de la pagina-->
+    <div id="portada">
+        <img src="/APP/assets/mascota.png" alt="cono de trafico con ojos, pies y manos" id="logo">
+        <h1 id="titulo">Información de Accidentes de Tráfico de Euskadi</h1>        
+    </div>
+    <section>
+        <h2 class="subtitulo">Sobre Nosotros</h2>
+        <p class="parrafo">
+            Los accidentes de tráfico son un problema común ya que puden suponer un peligro o un inconveniente para toda la ciudadanía. Por eso es de vital importancia que los ciudadanos puedan mantenerse informados de donde ha habido accidentes recientemente para poder evitar dichos riesgos.
+        </p>
+        <p class="parrafo">
+            El origen de los datos utilizados provienen directamente de la API de Traffic info de OPEN DATA EUSKADI (Link a la API: https://opendata.euskadi.eus/api-traffic/?api=traffic), de esta manera podemos asegurar una información fiable y actualizada para todos nuestros usuarios.
+        </p>
+        <p class="parrafo">
+            Actualmente la mayoria de páginas muestran grandes cantidades de datos de forma que no es intuitiva para un usuario con poca o sin habilidades informaticas, por eso el objetivo de "Información de Accidentes de Tráfico de Euskadi" es enfocarnos em mostrar los datos de manera más visual e intuitiva para todas la personas independientemente de sus caracteristicas personales.
+        </p>
+    </section>
+    <!--Menu de Busqueda-->
+    <section>
+        <h2 class="subtitulo">Buscar Accidentes</h2>
+        <p class="parrafo">
+            A continuación se muestran por defecto los accidentes más recientes de la base de datos y una par de opciones de busqueda avanzada con las cuales se pueden buscar los accidentes mediante ciertos filtros, para buscar un la información de los accidentes solo presione el botón de la clase de accidentes que desea buscar y rellene los datos.
+        </p>
+        <section id="menu">     
+            <div class="submenu">
+                <p class="parrafo">Buscar accidentes por la fecha del mes donde ocurrio: </p>
+                <input type="number" min="1" max="12" class="form-control" placeholder="Mes" id="Mes1">
+                <button class="btn" onclick="getPorMes()">Buscar por Mes</button>     
+            </div>
+            <div class="submenu">
+                <p class="parrafo">Buscar accidentes por día/mes/año: </p>
+                <input type="number" min="1" max="31" class="form-control" placeholder="Día" id="Dia">
+                <input type="number" min="1" max="12" class="form-control my-3" placeholder="Mes" id="Mes2">
+                <input type="number" min="2020" max="2026" class="form-control" placeholder="Año" id="Anio">
+                <button class="btn" onclick="getPorFecha()">Buscar por Fecha</button>           
+            </div>
+        </section>
+    </section>
+    <!--Seccion de Resultaddos-->
+    <section>
+        <h2 class="subtitulo">Resultados</h2>
+        <section id="resultados">
+            
+        </section>
+    </section>
+
+    <script src="APP/js/script.js"></script>
+</body>
+</html>
